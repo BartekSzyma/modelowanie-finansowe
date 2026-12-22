@@ -1,0 +1,162 @@
+Arkusz Model, wiersze 26-57. Kolumna F to rok 2026, kolumny G-K to lata 2027-2031.
+Format: wiersz [opis z kolumny B], pod nim adres: zawartość komórki (formuła albo liczba).
+
+Wiersz 26 [Sprzedaż (szt.)]
+Wiersz 27 [S]
+  F27: =Produkty!E14
+  G27: =F27*(1+Założenia!$C$8)
+  H27: =G27*(1+Założenia!$C$8)
+  I27: =H27*(1+Założenia!$C$8)
+  J27: =I27*(1+Założenia!$C$8)
+  K27: =J27*(1+Założenia!$C$8)
+Wiersz 28 [L]
+  F28: =Produkty!E15
+  G28: =F28*(1+Założenia!$C$8)
+  H28: =G28*(1+Założenia!$C$8)
+  I28: =H28*(1+Założenia!$C$8)
+  J28: =I28*(1+Założenia!$C$8)
+  K28: =J28*(1+Założenia!$C$8)
+Wiersz 29 [K]
+  F29: =Produkty!E16
+  G29: =F29*(1+Założenia!$C$8)
+  H29: =G29*(1+Założenia!$C$8)
+  I29: =H29*(1+Założenia!$C$8)
+  J29: =I29*(1+Założenia!$C$8)
+  K29: =J29*(1+Założenia!$C$8)
+Wiersz 30 [Ceny (zł/szt.)]
+Wiersz 31 [S]
+  F31: =Produkty!F14
+  G31: =F31*(1+Założenia!$C$9)
+  H31: =G31*(1+Założenia!$C$9)
+  I31: =H31*(1+Założenia!$C$9)
+  J31: =I31*(1+Założenia!$C$9)
+  K31: =J31*(1+Założenia!$C$9)
+Wiersz 32 [L]
+  F32: =Produkty!F15
+  G32: =F32*(1+Założenia!$C$9)
+  H32: =G32*(1+Założenia!$C$9)
+  I32: =H32*(1+Założenia!$C$9)
+  J32: =I32*(1+Założenia!$C$9)
+  K32: =J32*(1+Założenia!$C$9)
+Wiersz 33 [K]
+  F33: =Produkty!F16
+  G33: =F33*(1+Założenia!$C$9)
+  H33: =G33*(1+Założenia!$C$9)
+  I33: =H33*(1+Założenia!$C$9)
+  J33: =I33*(1+Założenia!$C$9)
+  K33: =J33*(1+Założenia!$C$9)
+Wiersz 34 [Przychody (zł)]
+  F34: =SUMA.ILOCZYNÓW(F27:F29;F31:F33)
+  G34: =SUMA.ILOCZYNÓW(G27:G29;G31:G33)
+  H34: =SUMA.ILOCZYNÓW(H27:H29;H31:H33)
+  I34: =SUMA.ILOCZYNÓW(I27:I29;I31:I33)
+  J34: =SUMA.ILOCZYNÓW(J27:J29;J31:J33)
+  K34: =SUMA.ILOCZYNÓW(K27:K29;K31:K33)
+Wiersz 35 [Kontrola przychodów 2026]
+  F35: =JEŻELI(MODUŁ.LICZBY(F34-F9)<1;"OK";"BŁĄD")
+Wiersz 37 [Koszt zmienny (zł/szt.)]
+Wiersz 38 [S]
+  F38: =Produkty!G14
+  G38: =F38*(1+Założenia!$C$10)
+  H38: =G38*(1+Założenia!$C$10)
+  I38: =H38*(1+Założenia!$C$10)
+  J38: =I38*(1+Założenia!$C$10)
+  K38: =J38*(1+Założenia!$C$10)
+Wiersz 39 [L]
+  F39: =Produkty!G15
+  G39: =F39*(1+Założenia!$C$10)
+  H39: =G39*(1+Założenia!$C$10)
+  I39: =H39*(1+Założenia!$C$10)
+  J39: =I39*(1+Założenia!$C$10)
+  K39: =J39*(1+Założenia!$C$10)
+Wiersz 40 [K]
+  F40: =Produkty!G16
+  G40: =F40*(1+Założenia!$C$10)
+  H40: =G40*(1+Założenia!$C$10)
+  I40: =H40*(1+Założenia!$C$10)
+  J40: =I40*(1+Założenia!$C$10)
+  K40: =J40*(1+Założenia!$C$10)
+Wiersz 41 [Koszty zmienne (zł)]
+  F41: =-SUMA.ILOCZYNÓW(F27:F29;F38:F40)
+  G41: =-SUMA.ILOCZYNÓW(G27:G29;G38:G40)
+  H41: =-SUMA.ILOCZYNÓW(H27:H29;H38:H40)
+  I41: =-SUMA.ILOCZYNÓW(I27:I29;I38:I40)
+  J41: =-SUMA.ILOCZYNÓW(J27:J29;I38:I40)
+  K41: =-SUMA.ILOCZYNÓW(K27:K29;K38:K40)
+Wiersz 42 [Kontrola kosztów zmiennych 2026]
+  F42: =JEŻELI(MODUŁ.LICZBY(F41-F10)<1;"OK";"BŁĄD")
+Wiersz 44 [Płaca miesięczna z narzutami (zł)]
+  F44: =Plan!C17
+  G44: =F44*(1+Założenia!$C$11)
+  H44: =G44*(1+Założenia!$C$11)
+  I44: 10719.144
+  J44: =I44*(1+Założenia!$C$11)
+  K44: =J44*(1+Założenia!$C$11)
+Wiersz 45 [Etaty]
+  F45: =Plan!C16
+  G45: =F45
+  H45: =G45
+  I45: =H45
+  J45: =I45
+  K45: =J45
+Wiersz 46 [Wynagrodzenia stałe (zł)]
+  F46: =-F44*F45*12
+  G46: =-G44*G45*12
+  H46: =-H44*H45*12
+  I46: =-I44*I45*12
+  J46: =-J44*J45*12
+  K46: =-K44*K45*12
+Wiersz 47 [Pozostałe koszty stałe (zł)]
+  F47: =-Plan!C18
+  G47: =F47*(1+Założenia!$C$10)
+  H47: =G47*(1+Założenia!$C$10)
+  I47: =H47*(1+Założenia!$C$10)
+  J47: =I47*(1+Założenia!$C$10)
+  K47: =J47*(1+Założenia!$C$10)
+Wiersz 48 [Koszty stałe razem (zł)]
+  F48: =F46+F47
+  G48: =G46+G47
+  H48: =H46+H47
+  I48: =I46+I47
+  J48: =J46+J47
+  K48: =K46+K47
+Wiersz 49 [Kontrola kosztów stałych 2026]
+  F49: =JEŻELI(MODUŁ.LICZBY(F48-F12)<1;"OK";"BŁĄD")
+Wiersz 51 [Majątek trwały (zł)]
+Wiersz 52 [Nakłady inwestycyjne (CAPEX)]
+  G52: =Plan!C23
+  H52: 500000
+  I52: =Plan!E23
+  J52: =Plan!F23
+  K52: =Plan!G23
+Wiersz 53 [Amortyzacja obecnego majątku]
+  G53: =-Plan!C24
+  H53: =-Plan!D24
+  I53: =-Plan!E24
+  J53: =-Plan!F24
+  K53: =-Plan!G24
+Wiersz 54 [Amortyzacja nowych nakładów]
+  G54: =-SUMA($G$52:G52)/Plan!$C$33
+  H54: =-SUMA($G$52:H52)/Plan!$C$33
+  I54: =-SUMA($G$52:I52)/Plan!$C$33
+  J54: =-SUMA($G$52:J52)/Plan!$C$33
+  K54: =-SUMA($G$52:K52)/Plan!$C$33
+Wiersz 55 [Amortyzacja razem]
+  G55: =G53+G54
+  H55: =H53+H54
+  I55: =I53+I54
+  J55: =J53+J54
+  K55: =K53+K54
+Wiersz 56 [Środki trwałe netto na początek]
+  G56: =F57
+  H56: =G57
+  I56: =H57
+  J56: =I57
+  K56: =J57
+Wiersz 57 [Środki trwałe netto na koniec]
+  F57: =Bilans!F8
+  G57: =G56+G52+G55
+  H57: =H56+H52+H55
+  I57: =I56+I52+I55
+  J57: =J56+J52+J55
+  K57: =K56+K52+K55
